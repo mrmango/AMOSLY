@@ -1,0 +1,46 @@
+; AMOS Professional installer for Workbench 2.0 and later.
+; Started from its icon (C:IconX) or with: Execute Install
+FailAt 21
+Echo ""
+Echo "AMOS Professional 2.00"
+Echo "(c) 1992 Europress Software, (c) 2020 Francois Lionet. MIT licence."
+Echo ""
+
+If NOT EXISTS AMOSPro/AMOSPro
+  Echo "The AMOSPro drawer must be next to this installer."
+  Skip finish
+EndIf
+
+Set amosdest SYS:AMOSPro
+Assign >NIL: Work: EXISTS
+If NOT WARN
+  Set amosdest Work:AMOSPro
+EndIf
+
+If EXISTS $amosdest
+  Echo "$amosdest already exists. Its system files, settings and"
+  Echo "example programs will be replaced. Your other files stay."
+EndIf
+Echo "This also copies AMOS.library to LIBS: and two settings files to S:"
+Ask "Install into $amosdest (y/n)?"
+If NOT WARN
+  Echo "Nothing was changed."
+  Skip finish
+EndIf
+
+Echo "Copying, please wait..."
+Copy AMOSPro TO $amosdest ALL CLONE QUIET
+If FAIL
+  Echo "Copy failed. Is there about 5 MB free?"
+  Skip finish
+EndIf
+Copy AMOSPro.info TO $amosdest.info CLONE QUIET
+Copy AMOSPro/APSystem/AMOS.library TO LIBS:AMOS.library CLONE QUIET
+Copy AMOSPro/AMOSPro_Interpreter_Config TO S:AMOSPro_Interpreter_Config CLONE QUIET
+Copy AMOSPro/AMOSPro_Compiler_Config TO S:AMOSPro_Compiler_Config CLONE QUIET
+Echo ""
+Echo "Done. Close and reopen the disk window, then open AMOSPro."
+
+Lab finish
+Echo ""
+Ask "Press Return to close this window."

@@ -1,3 +1,22 @@
+# AMOSLY
+
+AMOS Professional 2.00, packaged for THEA1200 and for real Amigas (Workbench 2.0 or later).
+
+| Download | Use it on |
+|---|---|
+| [`dist/AMOSPro-A1200.zip`](dist/AMOSPro-A1200.zip) | THEA1200: unzip on a PC or Mac, copy the folder to your Workbench USB stick, then run **Install** from Workbench |
+| [`dist/AMOSPro-A1200.lha`](dist/AMOSPro-A1200.lha) | A real Amiga: unpack there, then run **Install** |
+
+The `.lha` is not a WHDLoad package, so it will not start from the THEA1200 carousel. Full steps are in [`tools/a1200/ReadMe.txt`](tools/a1200/ReadMe.txt).
+
+These packages contain the compiled files from the `AMOS` folder, not a fresh build of the source. To recreate them (Python 3, no other dependencies):
+
+    python3 tools/a1200/package.py dist
+
+MIT licence, copyright (c) 1992 Europress Software, copyright (c) 2020 Francois Lionet. See [LICENSE](LICENSE). This is an unofficial package. The original README follows.
+
+---
+
 
 ### Welcome to the official AMOS Professional source code repository.
 
